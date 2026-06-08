@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liga Barrial - Registro de Jugadores</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">⚽</span>
+        <div>
+          <h1>Liga Barrial</h1>
+          <p>Registro de jugadores</p>
+        </div>
+      </div>
+      <button id="exportBtn" class="btn btn-ghost" type="button">⬇ Exportar CSV</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Estadísticas -->
+    <section class="stats" id="stats">
+      <div class="stat-card">
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-label">Jugadores</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statTeams">0</span>
+        <span class="stat-label">Equipos</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statAvgAge">0</span>
+        <span class="stat-label">Edad promedio</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- Formulario -->
+      <section class="card form-card">
+        <h2 id="formTitle">Registrar jugador</h2>
+        <form id="playerForm" novalidate>
+          <input type="hidden" id="playerId" />
+
+          <div class="field">
+            <label for="name">Nombre completo *</label>
+            <input type="text" id="name" placeholder="Ej: Juan Pérez" required />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="document">Documento</label>
+              <input type="text" id="document" placeholder="DNI / Cédula" />
+            </div>
+            <div class="field">
+              <label for="age">Edad *</label>
+              <input type="number" id="age" min="5" max="80" placeholder="Ej: 24" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="position">Posición *</label>
+              <select id="position" required>
+                <option value="">Seleccionar...</option>
+                <option value="Arquero">Arquero</option>
+                <option value="Defensa">Defensa</option>
+                <option value="Mediocampista">Mediocampista</option>
+                <option value="Delantero">Delantero</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="number">Dorsal</label>
+              <input type="number" id="number" min="1" max="99" placeholder="Ej: 10" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="team">Equipo *</label>
+              <input type="text" id="team" placeholder="Ej: Los Halcones" required list="teamList" />
+              <datalist id="teamList"></datalist>
+            </div>
+            <div class="field">
+              <label for="phone">Teléfono</label>
+              <input type="tel" id="phone" placeholder="Ej: 11 2345 6789" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Registrar</button>
+            <button type="button" class="btn btn-ghost" id="cancelBtn" hidden>Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Listado -->
+      <section class="card list-card">
+        <div class="list-toolbar">
+          <input type="search" id="search" placeholder="Buscar por nombre, equipo o documento..." />
+          <select id="filterPosition">
+            <option value="">Todas las posiciones</option>
+            <option value="Arquero">Arquero</option>
+            <option value="Defensa">Defensa</option>
+            <option value="Mediocampista">Mediocampista</option>
+            <option value="Delantero">Delantero</option>
+          </select>
+          <select id="filterTeam">
+            <option value="">Todos los equipos</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table id="playersTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Edad</th>
+                <th>Posición</th>
+                <th>Equipo</th>
+                <th>Teléfono</th>
+                <th class="col-actions">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="playersBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <span>🥅</span>
+          <p>Todavía no hay jugadores registrados.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
